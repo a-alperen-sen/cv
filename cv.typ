@@ -63,7 +63,7 @@
       #surname("Zeilberger")\; #link("https://arxiv.org/abs/2511.07314")[arXiv:2511.07314]): formulas,
       derivations and permutation equivalence as indexed inductive types, interpreted into an
       arbitrary bifibration.
-    - Formalized its proofs: interpretation respects permutation equivalence; cut admissibility.
+    - Formalized the proofs of permutation equivalence and cut admissibility.
   ]
 
   #entry(
@@ -122,7 +122,7 @@
     [Research Science Institute (RSI)],
     date: [2022],
     place: [MIT & Center for Excellence in Education],
-    note: [admitted; could not attend (visa)],
+    note: [admitted, could not attend (visa)],
   )
   #entry(
     [Bronze Medal, Turkish National Physics Olympiad],
