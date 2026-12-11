@@ -1,0 +1,42 @@
+# On every push to main: build both PDFs and publish them with GitHub Pages,
+# at https://a-alperen-sen.github.io/cv/ (cv.pdf, cv-short.pdf).
+name: Publish
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: typst-community/setup-typst@v4
+        with:
+          typst-version: 0.15.1   # the version the CV is written with
+      - run: make all
+      - name: Assemble the site
+        run: |
+          mkdir _site
+          cp cv.pdf cv-short.pdf _site/
+          # /cv/ itself opens the full CV.
+          printf '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=cv.pdf"><title>CV</title><a href="cv.pdf">cv.pdf</a>\n' > _site/index.html
+      - uses: actions/upload-pages-artifact@v3
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
